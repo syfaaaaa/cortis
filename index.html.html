@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Open Me 💌</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins', sans-serif;
+  background:linear-gradient(to bottom, #3e2723, #5d4037, #8d6e63);
+  overflow:hidden;
+  min-height:100vh;
+  color:white;
+}
+
+/* LOADING SCREEN */
+
+#loading{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#2b1d1a;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:9999;
+  animation:fadeOut 2s ease 3s forwards;
+}
+
+#loading h1{
+  font-family:'Playfair Display', serif;
+  font-size:40px;
+  animation:pulse 1.5s infinite;
+}
+
+#loading p{
+  margin-top:10px;
+  opacity:0.7;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+
+@keyframes fadeOut{
+  to{
+    opacity:0;
+    visibility:hidden;
+  }
+}
+
+/* STARS */
+
+.stars span{
+  position:absolute;
+  color:rgba(255,255,255,0.4);
+  animation:starFall linear infinite;
+}
+
+.stars span:nth-child(1){
+  left:10%;
+  font-size:18px;
+  animation-duration:10s;
+}
+
+.stars span:nth-child(2){
+  left:30%;
+  font-size:25px;
+  animation-duration:12s;
+}
+
+.stars span:nth-child(3){
+  left:50%;
+  font-size:20px;
+  animation-duration:9s;
+}
+
+.stars span:nth-child(4){
+  left:70%;
+  font-size:22px;
+  animation-duration:14s;
+}
+
+.stars span:nth-child(5){
+  left:90%;
+  font-size:18px;
+  animation-duration:11s;
+}
+
+@keyframes starFall{
+  0%{
+    transform:translateY(-100vh);
+    opacity:0;
+  }
+
+  20%{
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(120vh);
+    opacity:0;
+  }
+}
+
+/* CENTER */
+
+.center{
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+
+/* ENVELOPE */
+
+.envelope{
+  position:relative;
+  width:300px;
+  height:200px;
+  background:#6d4c41;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.5s;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.envelope:hover{
+  transform:scale(1.05);
+}
+
+.envelope::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  width:0;
+  height:0;
+  border-left:150px solid transparent;
+  border-right:150px solid transparent;
+  border-top:100px solid #8d6e63;
+  transform-origin:top;
+  transition:1s;
+  z-index:5;
+}
+
+.envelope.open::before{
+  transform:rotateX(180deg);
+}
+
+.letter-inside{
+  position:absolute;
+  width:90%;
+  height:90%;
+  background:#f5ebe0;
+  top:5%;
+  left:5%;
+  border-radius:10px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#5d4037;
+  font-size:22px;
+  font-weight:600;
+  transition:1s;
+}
+
+.envelope.open .letter-inside{
+  transform:translateY(-180px);
+}
+
+/* MAIN CONTENT */
+
+.container{
+  display:none;
+  position:absolute;
+  width:90%;
+  max-width:850px;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(15px);
+  padding:35px;
+  border-radius:30px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  animation:showContent 2s ease;
+}
+
+@keyframes showContent{
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* TITLE */
+
+.title{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.title h1{
+  font-family:'Playfair Display', serif;
+  font-size:42px;
+}
+
+.title p{
+  margin-top:10px;
+  opacity:0.8;
+}
+
+/* PHOTO */
+
+.photo{
+  width:100%;
+  height:350px;
+  border-radius:25px;
+  overflow:hidden;
+  margin-bottom:25px;
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  animation:photoMove 8s ease-in-out infinite;
+}
+
+@keyframes photoMove{
+  0%{
+    transform:scale(1);
+  }
+
+  50%{
+    transform:scale(1.08);
+  }
+
+  100%{
+    transform:scale(1);
+  }
+}
+
+/* MUSIC */
+
+audio{
+  width:100%;
+  margin-bottom:25px;
+}
+
+/* LETTER */
+
+.letter{
+  line-height:2;
+  color:#fff;
+}
+
+.typing{
+  overflow:hidden;
+  white-space:nowrap;
+  border-right:2px solid white;
+  width:0;
+  animation:typing 6s steps(80,end) forwards,
+  blink 1s infinite;
+}
+
+@keyframes typing{
+  from{
+    width:0;
+  }
+
+  to{
+    width:100%;
+  }
+}
+
+@keyframes blink{
+  50%{
+    border-color:transparent;
+  }
+}
+
+.signature{
+  margin-top:25px;
+  text-align:right;
+  color:#ffe0b2;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+  .title h1{
+    font-size:30px;
+  }
+
+  .photo{
+    height:250px;
+  }
+
+  .typing{
+    white-space:normal;
+    border:none;
+    width:100%;
+    animation:none;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+
+<div id="loading">
+  <h1>Loading...</h1>
+  <p>please wait 💌</p>
+</div>
+
+<!-- STARS -->
+
+<div class="stars">
+  <span>✨</span>
+  <span>🤎</span>
+  <span>🌙</span>
+  <span>✨</span>
+  <span>☁️</span>
+</div>
+
+<div class="center">
+
+  <!-- ENVELOPE -->
+
+  <div class="envelope" id="envelope" onclick="openLetter()">
+
+    <div class="letter-inside">
+      Open Me 💌
+    </div>
+
+  </div>
+
+  <!-- CONTENT -->
+
+  <div class="container" id="content">
+
+    <div class="title">
+      <h1>To My Comfort Boy Group</h1>
+      <p>thank you for becoming my safe place</p>
+    </div>
+
+    <!-- FOTO -->
+   
+    <div class="photo">
+      <img src="cortis.jpg">
+    </div>
+
+    <!-- LAGU -->
+    
+    <audio controls autoplay loop>
+      <source src="shape of my heart.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- LETTER -->
+
+    <div class="letter">
+
+      <p class="typing">
+        I don’t think you guys will ever realize how much happiness you’ve brought into my life.
+      </p>
+
+      <br>
+
+      <p>
+        Di saat semuanya terasa berat,
+        kalian selalu jadi tempat paling nyaman untuk pulang.
+      </p>
+
+      <p>
+        Your songs, your laughter, and your existence
+        somehow managed to heal parts of me
+        that nobody ever knew were hurting.
+      </p>
+
+      <p>
+        Thank you for always working hard,
+        thank you for becoming one of the reasons
+        why I still smile today 🤎
+      </p>
+
+      <div class="signature">
+        — from your forever fan ✨
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+function openLetter(){
+
+  document.getElementById("envelope").classList.add("open");
+
+  setTimeout(function(){
+
+    document.getElementById("envelope").style.display = "none";
+
+    document.getElementById("content").style.display = "block";
+
+  },1000);
+
+}
+
+</script>
+
+</body>
+</html>
